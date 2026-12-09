@@ -12,3 +12,5 @@ def lister_alertes(id_ruche: str | None = None):
         if id_ruche is None or alerte.id_ruche == id_ruche:
             resultat.append(alerte)
     return resultat
+
+
