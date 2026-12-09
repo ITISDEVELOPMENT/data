@@ -3,6 +3,9 @@ from app.data import SITES
 from app.modeles import SiteReponse, SiteCreation
 from app.dependances import obtenir_site_ou_404, verifier_admin
 
+import asyncio
+import time
+
 routeur = APIRouter(prefix="/sites", tags=["Sites"])
 
 ## Retourner Sites
@@ -43,3 +46,28 @@ def supprimer_site(site: dict =Depends(obtenir_site_ou_404)):
         raise HTTPException( status_code=409, detail="Impossible de supprimer ce site : des ruches y sont encore associées.")
 
     SITES.remove(site)
+## PASSERELLE : ASYNC ET SYNC
+async def interroger_passerelle(id_site:str):
+    await asyncio.sleep(1)
+    return { "id_ste":id_site, "etat":"en ligne"}
+
+@routeur.get("/passerelle/sequentielle")
+async def synchro_un_par_un():
+    debut = time.perf_counter()
+    resultats = []
+    for id_site in SITES:
+        resul = await interroger_passerelle(id_site)
+        resultats.append(resul)
+    duree = round(time.perf_counter() - debut, 1)
+    return {"duree": duree, "sites": resultats}
+    
+@routeur.get("/passerelle/parallele")
+async def synchro_tous():
+    debut = time.perf_counter()
+    taches = []
+    for id_sites in SITES:
+        taches.append(interroger_passerelle(id_sites))
+    #gather
+    resultats = await asyncio.gather(*taches)
+    duree = round(time.perf_counter() - debut, 1)
+    return {"duree": duree, "sites": resultats}

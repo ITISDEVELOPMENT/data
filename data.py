@@ -1,3 +1,5 @@
+
+
 SITES = [
     {"id": "SN-CASA", "nom": "Ziguinchor", "pays": "Sénégal",       "climat": "soudano-sahélien"},
     {"id": "SN-BIGN", "nom": "Bignona",    "pays": "Sénégal",       "climat": "soudano-sahélien"},
@@ -58,6 +60,8 @@ RUCHES = [
 
 MESURES = []
 
+ALERTES = []
+
 def chercher(elements: list[dict], identifiant: str) -> dict | None:
     """Renvoie l'élément dont l'id vaut `identifiant`, ou None."""
     for element in elements:
@@ -70,3 +74,4 @@ def trouver_id_ruche(id_ruche: str):
 
 def trouver_id_site(id_site: str):
     return chercher(SITES, id_site)
+
