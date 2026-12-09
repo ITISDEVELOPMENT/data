@@ -55,3 +55,18 @@ RUCHES = [
     {"id": "CI-MAN-005", "id_site": "CI-MAN", "cooperative": "Coop. Tonkpi",
      "latitude_ref": 7.4080, "longitude_ref": -7.5480, "statut": "active", "poids_kg": 40.1},
 ]
+
+MESURES = []
+
+def chercher(elements: list[dict], identifiant: str) -> dict | None:
+    """Renvoie l'élément dont l'id vaut `identifiant`, ou None."""
+    for element in elements:
+        if element["id"] == identifiant:
+            return element
+    return None
+
+def trouver_id_ruche(id_ruche: str):
+    return chercher(RUCHES, id_ruche)
+
+def trouver_id_site(id_site: str):
+    return chercher(SITES, id_site)
